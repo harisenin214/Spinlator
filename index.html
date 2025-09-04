@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinner Wheel Premium - Roda Keberuntungan Ultra Modern</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #151528;
+            --bg-tertiary: #1e1e38;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0d0;
+            --accent: #7b64ff;
+            --accent-gradient: linear-gradient(135deg, #7b64ff, #4a3fcd);
+            --accent-secondary: #00e0c7;
+            --accent-secondary-gradient: linear-gradient(135deg, #00e0c7, #00a892);
+            --danger: #ff5c8d;
+            --success: #00d89f;
+            --warning: #ffad4d;
+            --glow: 0 0 15px rgba(123, 100, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(29, 26, 66, 0.7) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(39, 33, 97, 0.7) 0%, transparent 25%);
+            overflow-x: hidden;
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(123, 100, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            width: 100%;
+            max-width: 1300px;
+        }
+
+        .wheel-section {
+            flex: 1;
+            min-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            margin: 1.5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .wheel-container {
+                width: 420px;
+                height: 420px;
+            }
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: var(--glow), 0 0 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .wheel-container.spinning canvas {
+            transform: scale(1.02);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 50px;
+            background: var(--accent-gradient);
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 10;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        .controls-section {
+            flex: 1;
+            min-width: 400px;
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .input-group {
+            display: flex;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        input {
+            flex: 1;
+            padding: 1rem 1.2rem;
+            border: none;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: 12px 0 0 12px;
+            font-size: 1rem;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        input:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        button.add-btn {
+            padding: 1rem 1.5rem;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button.add-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .items-list {
+            margin-bottom: 1.5rem;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .items-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .items-list::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+
+        .items-list::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem;
+            background: var(--bg-tertiary);
+            margin-bottom: 0.7rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-text {
+            flex: 1;
+            word-break: break-word;
+            padding-right: 1rem;
+        }
+
+        .item-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+            padding: 0.2rem;
+            border-radius: 50%;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.2);
+            background: rgba(255, 92, 141, 0.1);
+        }
+
+        .spin-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent-secondary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 212, 169, 0.3);
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 212, 169, 0.4);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .spin-btn.spinning i {
+            animation: spin 1s linear infinite;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .clear-btn {
+            background: rgba(255, 92, 141, 0.2);
+            color: var(--danger);
+        }
+
+        .clear-btn:hover {
+            background: rgba(255, 92, 141, 0.3);
+        }
+
+        .export-btn {
+            background: rgba(0, 212, 169, 0.2);
+            color: var(--success);
+        }
+
+        .export-btn:hover {
+            background: rgba(0, 212, 169, 0.3);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 26, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+              .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+            border: 1px solid rgba(123, 100, 255, 0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .result {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            word-break: break-word;
+            border: 2px solid var(--accent);
+            box-shadow: var(--glow);
+            animation: pulse 2s infinite;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-btn {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .close-btn:hover {
+            background: #2a2a4a;
+        }
+
+        .again-btn {
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .again-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .history-section {
+            width: 100%;
+            margin-top: 2rem;
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .history-list {
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .history-item {
+            padding: 0.7rem;
+            background: var(--bg-tertiary);
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .history-item span {
+            flex: 1;
+        }
+
+        .history-item time {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(123, 100, 255, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(123, 100, 255, 0.8); }
+            100% { box-shadow: 0 0 15px rgba(123, 100, 255, 0.5); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Responsive untuk HP */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .wheel-section, .controls-section {
+                min-width: 100%;
+                width: 100%;
+            }
+            
+            .wheel-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .controls-section {
+                padding: 1.5rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            input {
+                border-radius: 12px;
+                margin-bottom: 0.5rem;
+            }
+            
+            button.add-btn {
+                border-radius: 12px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result {
+                font-size: 1.5rem;
+                padding: 1rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                width: 90%;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .modal-btn {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Untuk desktop yang lebih kecil */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .main-content {
+                max-width: 100%;
+            }
+            
+            .wheel-container {
+                width: 350px;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+      <div class="particles-container" id="particles"></div>
+    
+    <header>
+        <div class="logo">
+            <i class="fas fa-dharmachakra"></i>
+        </div>
+        <h1>Spinlator Website</h1>
+        <p class="subtitle">Putar roda keberuntungan dengan gaya ultra modern dan dapatkan hasil acak yang adil</p>
+    </header>
+
+    <div class="main-content">
+        <div class="wheel-section">
+            <div class="wheel-container" id="wheelContainer">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas"></canvas>
+            </div>
+            
+            <button class="spin-btn" id="spinBtn" disabled>
+                <i class="fas fa-play"></i> Putar Roda!
+            </button>
+        </div>
+        
+        <div class="controls-section">
+            <h2 class="section-title"><i class="fas fa-list"></i> Daftar Pilihan</h2>
+            
+            <div class="input-group">
+                <input type="text" id="itemInput" placeholder="Masukkan pilihan (maksimal 15 kata)" maxlength="100">
+                <button class="add-btn" id="addBtn">
+                    <i class="fas fa-plus"></i> Tambah ke roda
+                </button>
+            </div>
+            
+            <div class="items-list" id="itemsList">
+                <!-- Daftar item akan ditambahkan di sini -->
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn clear-btn" id="clearBtn">
+                    <i class="fas fa-trash"></i> Hapus Semua
+                </button>
+                <button class="action-btn export-btn" id="exportBtn">
+                    <i class="fas fa-download"></i> Ekspor (Dalam Maintenence)
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="history-section">
+        <h2 class="section-title"><i class="fas fa-history"></i> Riwayat Putaran</h2>
+        <div class="history-list" id="historyList">
+            <!-- Riwayat putaran akan ditambahkan di sini -->
+        </div>
+    </div>
+
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> Hasil Putaran</h2>
+            <p>Selamat! Pilihan yang terpilih adalah:</p>
+            <div class="result" id="resultText"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn close-btn" id="closeBtn">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+                <button class="modal-btn again-btn" id="againBtn">
+                    <i class="fas fa-redo"></i> Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Made By Hari Senin App | Dibuat dengan <i class="fas fa-heart" style="color: var(--danger)"></i></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen DOM
+            const itemInput = document.getElementById('itemInput');
+            const addBtn = document.getElementById('addBtn');
+            const itemsList = document.getElementById('itemsList');
+            const spinBtn = document.getElementById('spinBtn');
+            const wheelContainer = document.getElementById('wheelContainer');
+            const wheelCanvas = document.getElementById('wheelCanvas');
+            const resultModal = document.getElementById('resultModal');
+            const resultText = document.getElementById('resultText');
+            const closeBtn = document.getElementById('closeBtn');
+            const againBtn = document.getElementById('againBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const historyList = document.getElementById('historyList');
+            const particlesContainer = document.getElementById('particles');
+            
+            // Konteks canvas
+            const ctx = wheelCanvas.getContext('2d');
+            let centerX, centerY, radius;
+            
+            // State aplikasi
+            let items = [];
+            let isSpinning = false;
+            let spinAnimation;
+            let colors = [
+                '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFBE0B', 
+                '#FB5607', '#FF006E', '#8338EC', '#3A86FF',
+                '#38B000', '#9D4EDD', '#F72585', '#7209B7',
+                '#4361EE', '#F46036', '#2DE2C0', '#D000F7'
+            ];
+            
+            // Inisialisasi
+            function init() {
+                resizeCanvas();
+                createParticles();
+                drawWheel();
+                loadFromLocalStorage();
+                updateSpinButton();
+                
+                // Event listeners
+                addBtn.addEventListener('click', addItem);
+                itemInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        addItem();
+                    }
+                });
+                
+                spinBtn.addEventListener('click', spinWheel);
+                closeBtn.addEventListener('click', closeModal);
+                againBtn.addEventListener('click', function() {
+                    closeModal();
+                    setTimeout(() => {
+                        if (items.length > 0) spinWheel();
+                    }, 300);
+                });
+                
+                clearBtn.addEventListener('click', clearAllItems);
+                exportBtn.addEventListener('click', exportItems);
+                
+                window.addEventListener('resize', function() {
+                    resizeCanvas();
+                    drawWheel();
+                });
+            }
+            
+            // Fungsi untuk membuat partikel latar belakang
+            function createParticles() {
+                const count = Math.floor(window.innerWidth / 20);
+                
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    const size = Math.random() * 4 + 1;
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const delay = Math.random() * 10;
+                    const duration = Math.random() * 20 + 10;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Fungsi untuk mengatur ukuran canvas
+            function resizeCanvas() {
+                const container = document.querySelector('.wheel-container');
+                wheelCanvas.width = container.offsetWidth;
+                wheelCanvas.height = container.offsetHeight;
+                
+                centerX = wheelCanvas.width / 2;
+                centerY = wheelCanvas.height / 2;
+                radius = Math.min(centerX, centerY) - 15;
+            }
+            
+            // Fungsi untuk menggambar roda
+            function drawWheel() {
+                ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+                
+                if (items.length === 0) {
+                    // Gambar roda kosong
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                    ctx.fillStyle = '#1e1e38';
+                    ctx.fill();
+                    ctx.strokeStyle = '#2a2a4a';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Gambar efek cahaya
+                    const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+                    gradient.addColorStop(0, 'rgba(123, 100, 255, 0.2)');
+                    gradient.addColorStop(1, 'transparent');
+                    
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                    
+                    // Teks placeholder
+                    ctx.font = 'bold 18px Poppins';
+                    ctx.fillStyle = '#a0a0d0';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Tambahkan pilihan untuk memulai', centerX, centerY - 5);
+                    
+                    ctx.font = '14px Poppins';
+                    ctx.fillText('Maksimal 15 kata per pilihan', centerX, centerY + 20);
+                    return;
+                }
+                
+                const anglePerItem = (2 * Math.PI) / items.length;
+                
+                // Gambar setiap segmen
+                items.forEach((item, index) => {
+                    const startAngle = index * anglePerItem;
+                    const endAngle = (index + 1) * anglePerItem;
+                    
+                    // Gambar segmen
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    ctx.fillStyle = item.color;
+                    ctx.fill();
+                    ctx.strokeStyle = '#121212';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Gambar efek gradien pada segmen
+                    const gradient = ctx.createRadialGradient(
+                        centerX, centerY, radius * 0.6, 
+                        centerX, centerY, radius
+                    );
+                    gradient.addColorStop(0, 'transparent');
+                    gradient.addColorStop(1, 'rgba(0, 0, 0, 0.3)');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                    
+                    // Gambar teks
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+                    ctx.rotate(startAngle + anglePerItem / 2);
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 14px Poppins';
+                    
+                    // Potong teks jika terlalu panjang
+                    let text = item.text;
+                    const maxLength = items.length > 8 ? 12 : 18;
+                    if (text.length > maxLength) {
+                        text = text.substring(0, maxLength) + '...';
+                    }
+                    
+                    ctx.fillText(text, radius - 20, 5);
+                    ctx.restore();
+                });
+                              // Gambar lingkaran tengah dengan efek 3D
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius * 0.12, 0, 2 * Math.PI);
+                ctx.fillStyle = '#121212';
+                ctx.fill();
+                
+                const centerGradient = ctx.createRadialGradient(
+                    centerX, centerY, radius * 0.05, 
+                    centerX, centerY, radius * 0.12
+                );
+                centerGradient.addColorStop(0, '#7b64ff');
+                centerGradient.addColorStop(1, '#4a3fcd');
+                
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius * 0.1, 0, 2 * Math.PI);
+                ctx.fillStyle = centerGradient;
+                ctx.fill();
+                
+                ctx.strokeStyle = '#121212';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            
+            // Fungsi untuk menambahkan item
+            function addItem() {
+                const text = itemInput.value.trim();
+                
+                // Validasi: maksimal 15 kata
+                const wordCount = text.split(/\s+/).length;
+                if (wordCount > 15) {
+                    showError('Maksimal 15 kata per pilihan!');
+                    return;
+                }
+                
+                if (text.length < 5) {
+                    showError('Teks harus minimal 5 karakter!');
+                    return;
+                }
+                
+                const color = colors[items.length % colors.length];
+                items.push({ text, color });
+                
+                // Tambahkan ke daftar
+                addItemToList(text, color, items.length - 1);
+                
+                // Reset input
+                itemInput.value = '';
+                
+                // Update roda
+                drawWheel();
+                
+                // Aktifkan tombol putar jika ada item
+                updateSpinButton();
+                
+                // Simpan ke localStorage
+                saveToLocalStorage();
+            }
+            
+            // Fungsi untuk menambahkan item ke daftar
+            function addItemToList(text, color, index) {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'item';
+                itemElement.innerHTML = `
+                    <div class="item-color" style="background: ${color}"></div>
+                    <span class="item-text">${text}</span>
+                    <button class="delete-btn" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                itemsList.appendChild(itemElement);
+                
+                // Tambahkan event listener untuk tombol hapus
+                itemElement.querySelector('.delete-btn').addEventListener('click', function() {
+                    const itemIndex = parseInt(this.getAttribute('data-index'));
+                    items.splice(itemIndex, 1);
+                    
+                    // Perbarui UI
+                    updateItemsList();
+                    drawWheel();
+                    updateSpinButton();
+                    
+                    // Simpan ke localStorage
+                    saveToLocalStorage();
+                });
+            }
+            
+            // Fungsi untuk memperbarui daftar item
+            function updateItemsList() {
+                itemsList.innerHTML = '';
+                
+                items.forEach((item, index) => {
+                    addItemToList(item.text, item.color, index);
+                });
+            }
+            
+            // Fungsi untuk memutar roda
+            function spinWheel() {
+                if (isSpinning || items.length === 0) return;
+                
+                isSpinning = true;
+                spinBtn.disabled = true;
+                wheelContainer.classList.add('spinning');
+                spinBtn.innerHTML = '<i class="fas fa-sync spinning"></i> Sedang Memutar...';
+                
+                // Putaran minimal dan maksimal (dalam radian)
+                const minRotation = 5 * 2 * Math.PI; // 5 putaran
+                const maxRotation = 10 * 2 * Math.PI; // 10 putaran
+                
+                // Putaran acak antara min dan max
+                const totalRotation = minRotation + Math.random() * (maxRotation - minRotation);
+                
+                // Pemenang acak (bukan berdasarkan posisi roda)
+                const winnerIndex = Math.floor(Math.random() * items.length);
+                const winner = items[winnerIndex];
+                
+                // Animasi
+                let currentRotation = 0;
+                const duration = 4000; // 4 detik
+                const startTime = performance.now();
+                
+                function animate(timestamp) {
+                    const elapsed = timestamp - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function (easeOutCubic)
+                    const easing = 1 - Math.pow(1 - progress, 3);
+                    currentRotation = totalRotation * easing;
+                    
+                    // Gambar roda dengan rotasi
+                    ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+                    
+                    const anglePerItem = (2 * Math.PI) / items.length;
+                    
+                    // Gambar setiap segmen dengan rotasi
+                    items.forEach((item, index) => {
+                        const startAngle = index * anglePerItem - currentRotation;
+                        const endAngle = (index + 1) * anglePerItem - currentRotation;
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(centerX, centerY);
+                        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                        ctx.closePath();
+                        ctx.fillStyle = item.color;
+                        ctx.fill();
+                        ctx.strokeStyle = '#121212';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        
+                        // Efek gradien
+                        const gradient = ctx.createRadialGradient(
+                            centerX, centerY, radius * 0.6, 
+                            centerX, centerY, radius
+                        );
+                        gradient.addColorStop(0, 'transparent');
+                        gradient.addColorStop(1, 'rgba(0, 0, 0, 0.3)');
+                        
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+                        
+                        // Gambar teks dengan rotasi
+                        ctx.save();
+                        ctx.translate(centerX, centerY);
+                        ctx.rotate(startAngle + anglePerItem / 2);
+                        ctx.textAlign = 'right';
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 14px Poppins';
+                        
+                        let text = item.text;
+                        const maxLength = items.length > 8 ? 12 : 18;
+                        if (text.length > maxLength) {
+                            text = text.substring(0, maxLength) + '...';
+                        }
+                        
+                        ctx.fillText(text, radius - 20, 5);
+                        ctx.restore();
+                    });
+                    
+                    // Gambar lingkaran tengah
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius * 0.12, 0, 2 * Math.PI);
+                    ctx.fillStyle = '#121212';
+                    ctx.fill();
+                    
+                    const centerGradient = ctx.createRadialGradient(
+                        centerX, centerY, radius * 0.05, 
+                        centerX, centerY, radius * 0.12
+                    );
+                    centerGradient.addColorStop(0, '#7b64ff');
+                    centerGradient.addColorStop(1, '#4a3fcd');
+                    
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius * 0.1, 0, 2 * Math.PI);
+                    ctx.fillStyle = centerGradient;
+                    ctx.fill();
+                    ctx.strokeStyle = '#121212';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    if (progress < 1) {
+                        spinAnimation = requestAnimationFrame(animate);
+                    } else {
+                        // Selesai berputar
+                        isSpinning = false;
+                        wheelContainer.classList.remove('spinning');
+                        spinBtn.innerHTML = '<i class="fas fa-play"></i> Putar Roda!';
+                        updateSpinButton();
+                        
+                        // Tampilkan hasil dengan efek konfeti
+                        showResult(winner);
+                    }
+                }
+            spinAnimation = requestAnimationFrame(animate);
+            }
+            
+            // Fungsi untuk menampilkan hasil
+            function showResult(winner) {
+                resultText.textContent = winner.text;
+                resultModal.classList.add('active');
+                
+                // Tambahkan ke riwayat
+                addToHistory(winner.text);
+                
+                // Efek konfeti
+                createConfetti();
+            }
+            
+            // Fungsi untuk menutup modal
+            function closeModal() {
+                resultModal.classList.remove('active');
+            }
+            
+            // Fungsi untuk menambahkan ke riwayat
+            function addToHistory(text) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <span>${text}</span>
+                    <time>${timeString}</time>
+                `;
+                
+                historyList.prepend(historyItem);
+                              // Simpan ke localStorage
+                saveHistoryToLocalStorage();
+            }
+            
+            // Fungsi untuk membuat efek konfeti
+            function createConfetti() {
+                const confettiCount = 150;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    const size = Math.random() * 10 + 5;
+                    const posX = Math.random() * window.innerWidth;
+                    const delay = Math.random() * 500;
+                    
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    confetti.style.backgroundColor = colors[colorIndex];
+                    confetti.style.left = `${posX}px`;
+                    confetti.style.top = '-20px';
+                    confetti.style.opacity = '1';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animasi konfeti
+                    const animationDuration = Math.random() * 3000 + 2000;
+                    const animationDelay = Math.random() * 500;
+                    
+                    confetti.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: animationDuration,
+                        delay: animationDelay,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+                    });
+                    
+                    // Hapus elemen setelah animasi selesai
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, animationDuration + animationDelay);
+                }
+            }
+            
+            // Fungsi untuk menghapus semua item
+            function clearAllItems() {
+                if (items.length === 0) return;
+                
+                if (confirm('Apakah Anda yakin ingin menghapus semua item?')) {
+                    items = [];
+                    updateItemsList();
+                    drawWheel();
+                    updateSpinButton();
+                    saveToLocalStorage();
+                }
+            }
+            
+            // Fungsi untuk mengekspor item
+            function exportItems() {
+                if (items.length === 0) {
+                    showError('Tidak ada item untuk diekspor!');
+                    return;
+                }
+                
+                const text = items.map(item => item.text).join('\n');
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'spinner-wheel-items.txt';
+                a.click();
+                
+                URL.revokeObjectURL(url);
+            }
+            
+            // Fungsi untuk memperbarui status tombol putar
+            function updateSpinButton() {
+                spinBtn.disabled = items.length === 0 || isSpinning;
+            }
+            
+            // Fungsi untuk menampilkan error
+            function showError(message) {
+                // Buat elemen error
+                const errorElement = document.createElement('div');
+                errorElement.style.position = 'fixed';
+                errorElement.style.top = '20px';
+                errorElement.style.right = '20px';
+                errorElement.style.padding = '1rem';
+                errorElement.style.background = 'var(--danger)';
+                errorElement.style.color = 'white';
+                errorElement.style.borderRadius = '8px';
+                errorElement.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+                errorElement.style.zIndex = '10000';
+                errorElement.style.opacity = '0';
+                errorElement.style.transform = 'translateX(100px)';
+                errorElement.style.transition = 'all 0.3s ease';
+                errorElement.textContent = message;
+                
+                document.body.appendChild(errorElement);
+                
+                // Tampilkan error
+                setTimeout(() => {
+                    errorElement.style.opacity = '1';
+                    errorElement.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Sembunyikan setelah 3 detik
+                setTimeout(() => {
+                    errorElement.style.opacity = '0';
+                    errorElement.style.transform = 'translateX(100px)';
+                    
+                    // Hapus elemen setelah animasi selesai
+                    setTimeout(() => {
+                        errorElement.remove();
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Fungsi untuk menyimpan ke localStorage
+            function saveToLocalStorage() {
+                localStorage.setItem('spinnerWheelItems', JSON.stringify(items));
+            }
+            
+            // Fungsi untuk memuat dari localStorage
+            function loadFromLocalStorage() {
+                const savedItems = localStorage.getItem('spinnerWheelItems');
+                if (savedItems) {
+                    items = JSON.parse(savedItems);
+                    updateItemsList();
+                    drawWheel();
+                }
+                
+                // Muat riwayat
+                const savedHistory = localStorage.getItem('spinnerWheelHistory');
+                if (savedHistory) {
+                    const history = JSON.parse(savedHistory);
+                    history.forEach(item => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <span>${item.text}</span>
+                            <time>${item.time}</time>
+                        `;
+                        historyList.appendChild(historyItem);
+                    });
+                }
+            }
+            
+            // Fungsi untuk menyimpan riwayat ke localStorage
+            function saveHistoryToLocalStorage() {
+                const historyItems = [];
+                document.querySelectorAll('.history-item').forEach(item => {
+                    historyItems.push({
+                        text: item.querySelector('span').textContent,
+                        time: item.querySelector('time').textContent
+                    });
+                });
+                
+                localStorage.setItem('spinnerWheelHistory', JSON.stringify(historyItems));
+            }
+            
+            // Inisialisasi aplikasi
+            init();
+        });
+    </script>
+</body>
+</html>
